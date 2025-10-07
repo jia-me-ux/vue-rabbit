@@ -1,43 +1,47 @@
 <script setup>
+import { onMounted } from 'vue'
+import { useCategoryStore } from '@/stores/useCategoryStore.js'
+import { storeToRefs } from 'pinia'
+
+const categoryStore = useCategoryStore()
+
+const {CategoryList} =storeToRefs(categoryStore)
 
 </script>
 
 <template>
-  <header class='app-header'>
+  <header class="app-header">
     <div class="container">
       <h1 class="logo">
         <RouterLink to="/">小兔鲜</RouterLink>
       </h1>
-      <ul class="app-header-nav">
-        <li class="home">
-          <RouterLink to="/">首页</RouterLink>
+      <ul class="app-header-nav" v-for="item in CategoryList" :key="item.id">
+        <li>
+          <RouterLink to="/">{{ item.name }}</RouterLink>
         </li>
-        <li> <RouterLink to="/">居家</RouterLink> </li>
-        <li> <RouterLink to="/">美食</RouterLink> </li>
-        <li> <RouterLink to="/">服饰</RouterLink> </li>
       </ul>
       <div class="search">
         <i class="iconfont icon-search"></i>
-        <input type="text" placeholder="搜一搜">
+        <input type="text" placeholder="搜一搜" />
       </div>
       <!-- 头部购物车 -->
-
     </div>
   </header>
 </template>
 
-
-<style scoped lang='scss'>
+<style scoped lang="scss">
+@import "@/styles/var";
 .app-header {
   background: #fff;
 
   .container {
     display: flex;
     align-items: center;
+    justify-content: center;
   }
 
   .logo {
-    width: 200px;
+    min-width: 200px;
 
     a {
       display: block;
@@ -51,7 +55,7 @@
   .app-header-nav {
     width: 820px;
     display: flex;
-    padding-left: 40px;
+    padding-left: 10px;
     position: relative;
     z-index: 998;
 
@@ -123,7 +127,7 @@
         color: #fff;
         font-size: 12px;
         border-radius: 10px;
-        font-family: Arial;
+        font-family: Arial, serif;
       }
     }
   }

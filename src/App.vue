@@ -1,4 +1,18 @@
 <script setup>
+import { onMounted } from 'vue'
+import { useCategoryStore } from '@/stores/useCategoryStore.js'
+import { useBannerStore } from '@/stores/useBannerStore.js'
+
+const categoryStore = useCategoryStore()
+const bannerStore=useBannerStore()
+
+const {getCategory}=categoryStore
+const {getBanner}=bannerStore
+
+onMounted(() => {
+  getCategory()
+  getBanner()
+})
 
 </script>
 

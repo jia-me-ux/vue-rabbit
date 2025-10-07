@@ -1,7 +1,8 @@
 import http from '@/utils/http'
 
 export function getCategoryAPI () {
-  return http({
-    url: 'home/category/head'
+  return http.request({
+    url: '/home/category/head',
+    method:'GET'
   })
 }
