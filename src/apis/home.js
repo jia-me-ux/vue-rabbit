@@ -6,3 +6,17 @@ export function getBannerAPI () {
     method:'GET'
   })
 }
+
+export const findNewAPI = () => {
+  return http({
+    url:'/home/new',
+    method:'GET'
+  })
+}
+
+export const getHotAPI=()=>{
+  return http({
+    url:'/home/hot',
+    method:'GET'
+  })
+}

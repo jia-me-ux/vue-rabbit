@@ -64,7 +64,6 @@
 </template>
 
 <style scoped lang='scss'>
-@import '@/styles/var';
 .app_footer {
   overflow: hidden;
   background-color: #f5f5f5;

@@ -1,11 +1,17 @@
 <script setup>
-import { onMounted } from 'vue'
 import { useCategoryStore } from '@/stores/useCategoryStore.js'
 import { storeToRefs } from 'pinia'
+import { onMounted } from 'vue'
 
 const categoryStore = useCategoryStore()
 
-const {CategoryList} =storeToRefs(categoryStore)
+const {categoryList} =storeToRefs(categoryStore)
+
+const {getCategory}=categoryStore
+
+onMounted(() => {
+  getCategory()
+})
 
 </script>
 
@@ -15,7 +21,7 @@ const {CategoryList} =storeToRefs(categoryStore)
       <h1 class="logo">
         <RouterLink to="/">小兔鲜</RouterLink>
       </h1>
-      <ul class="app-header-nav" v-for="item in CategoryList" :key="item.id">
+      <ul class="app-header-nav" v-for="item in categoryList" :key="item.id">
         <li>
           <RouterLink to="/">{{ item.name }}</RouterLink>
         </li>
@@ -30,7 +36,6 @@ const {CategoryList} =storeToRefs(categoryStore)
 </template>
 
 <style scoped lang="scss">
-@import "@/styles/var";
 .app-header {
   background: #fff;
 

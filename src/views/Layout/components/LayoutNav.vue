@@ -29,7 +29,6 @@
 </template>
 
 <style scoped lang="scss">
-@import "@/styles/var";
 .app-topnav {
   background: #333;
   ul {

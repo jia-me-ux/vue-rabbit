@@ -5,14 +5,14 @@ import { getBannerAPI } from '@/apis/home.js'
 
 
 export const useBannerStore=defineStore('useBanner',()=>{
-  const BannerList = ref([])
+  const bannerList = ref([])
 
   //获取导航栏数据
   const getBanner = async () => {
     const res = await getBannerAPI()
     console.log('banner',res.result)
     if (res.code==='1'&&res.result){
-      BannerList.value=res.result
+      bannerList.value=res.result
     }else{
       ElMessage.error('获取轮播图数据失败')
     }
@@ -20,7 +20,7 @@ export const useBannerStore=defineStore('useBanner',()=>{
 
   return{
     //状态
-    BannerList,
+    bannerList,
     //方法
     getBanner
   }

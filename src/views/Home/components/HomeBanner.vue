@@ -1,16 +1,22 @@
 <script setup>
 import { storeToRefs } from 'pinia'
 import { useBannerStore } from '@/stores/useBannerStore.js'
+import { onMounted } from 'vue'
 
 const bannerStore = useBannerStore()
 
-const { BannerList } = storeToRefs(bannerStore)
+const { bannerList } = storeToRefs(bannerStore)
+const {getBanner}=bannerStore
+
+onMounted(() => {
+  getBanner()
+})
 </script>
 
 <template>
   <div class="home-banner">
     <el-carousel height="500px">
-      <el-carousel-item v-for="item in BannerList" :key="item">
+      <el-carousel-item v-for="item in bannerList" :key="item">
         <img :src="item.imgUrl" alt="图片未加载">
       </el-carousel-item>
     </el-carousel>

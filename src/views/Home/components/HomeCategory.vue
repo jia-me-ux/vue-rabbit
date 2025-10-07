@@ -1,16 +1,24 @@
 <script setup>
 import { useCategoryStore } from '@/stores/useCategoryStore.js'
 import { storeToRefs } from 'pinia'
+import { onMounted } from 'vue'
 
 const categoryStore = useCategoryStore()
 
-const { CategoryList } = storeToRefs(categoryStore)
+const { categoryList } = storeToRefs(categoryStore)
+const {getCategory}=categoryStore
+
+
+onMounted(() => {
+  getCategory()
+
+})
 </script>
 
 <template>
   <div class="home-category">
     <ul class="menu">
-      <li v-for="item in CategoryList" :key="item">
+      <li v-for="item in categoryList" :key="item">
         <RouterLink to="/">{{ item.name }}</RouterLink>
         <RouterLink v-for="i in item.children.slice(0, 2)" :key="i" to="/">{{ i.name }}</RouterLink>
         <!-- 弹层layer位置 -->
