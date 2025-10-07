@@ -1,11 +1,13 @@
-<script setup></script>
+<script setup>
+
+</script>
 
 <template>
-<!--  一级路由-->
-  <router-view />
+  <!-- 一级路由出口组件 -->
+  <RouterView />
 </template>
 
-<style scoped>
+<style lang="scss">
 header {
   line-height: 1.5;
   max-height: 100vh;
