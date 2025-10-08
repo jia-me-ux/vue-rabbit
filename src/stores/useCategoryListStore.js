@@ -4,7 +4,7 @@ import { getCategoryListAPI } from '@/apis/layout.js'
 import { ElMessage } from 'element-plus'
 
 
-export const useCategoryListStore=defineStore('useCategory',()=>{
+export const useCategoryListStore=defineStore('useCategoryList',()=>{
   const categoryList = ref([])
 
   //获取导航栏数据

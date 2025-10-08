@@ -3,9 +3,8 @@ import { ref } from 'vue'
 import { getCategoryDataAPI } from '@/apis/category.js'
 import { ElMessage } from 'element-plus'
 
-
-export const useCategoryDataStore=defineStore('useCategory',()=>{
-  const categoryData = ref([])
+export const useCategoryDataStore=defineStore('useCategoryData',()=>{
+  const categoryData=ref([])
 
   //获取导航栏数据
   const getCategoryData = async (id) => {

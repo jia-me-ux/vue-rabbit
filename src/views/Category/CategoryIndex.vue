@@ -1,26 +1,22 @@
 <script setup>
-import { onMounted, ref, watch } from 'vue'
+import { onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useBannerStore } from '@/stores/useBannerStore.js'
 import { storeToRefs } from 'pinia'
 import GoodsItem from '@/views/Home/components/GoodsItem.vue'
-import { ElMessage } from 'element-plus'
-import { getCategoryDataAPI } from '@/apis/category.js'
+import { useCategoryDataStore } from '@/stores/useCategoryDataStore.js'
 
 
-const categoryData=ref([])
 const route=useRoute()
+
 const bannerStore = useBannerStore()
 const {getBanner}=bannerStore
 const { bannerList } = storeToRefs(bannerStore)
-const getCategoryData=async (id)=>{
-  const res=await getCategoryDataAPI(id)
-  if (res.result) {
-    categoryData.value = res.result
-  }else {
-    ElMessage.error('获取categoryData失败')
-  }
-}
+
+const  categoryDataStore=useCategoryDataStore()
+const {getCategoryData}=categoryDataStore
+const { categoryData } = storeToRefs(categoryDataStore)
+
 onMounted(()=>{
   getBanner(2)
   getCategoryData(route.params.id)
