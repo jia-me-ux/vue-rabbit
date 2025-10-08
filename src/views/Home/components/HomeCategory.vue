@@ -1,16 +1,16 @@
 <script setup>
-import { useCategoryStore } from '@/stores/useCategoryStore.js'
+import { useCategoryListStore } from '@/stores/useCategoryListStore.js'
 import { storeToRefs } from 'pinia'
 import { onMounted } from 'vue'
 
-const categoryStore = useCategoryStore()
+const categoryStore = useCategoryListStore()
 
 const { categoryList } = storeToRefs(categoryStore)
-const {getCategory}=categoryStore
+const {getCategoryList}=categoryStore
 
 
 onMounted(() => {
-  getCategory()
+  getCategoryList()
 
 })
 </script>

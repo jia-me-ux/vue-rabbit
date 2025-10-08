@@ -1,15 +1,15 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import { getCategoryAPI } from '@/apis/layout.js'
+import { getCategoryListAPI } from '@/apis/layout.js'
 import { ElMessage } from 'element-plus'
 
 
-export const useCategoryStore=defineStore('useCategory',()=>{
+export const useCategoryListStore=defineStore('useCategory',()=>{
   const categoryList = ref([])
 
   //获取导航栏数据
-  const getCategory = async () => {
-    const res = await getCategoryAPI()
+  const getCategoryList = async () => {
+    const res = await getCategoryListAPI()
     console.log('category',res.result)
     if (res.code==='1'&&res.result){
       categoryList.value=res.result
@@ -22,7 +22,7 @@ export const useCategoryStore=defineStore('useCategory',()=>{
     //状态
     categoryList,
     //方法
-    getCategory
+    getCategoryList
   }
 
 })

@@ -1,17 +1,20 @@
 <script setup>
-import { useCategoryStore } from '@/stores/useCategoryStore.js'
+import { useCategoryListStore } from '@/stores/useCategoryListStore.js'
 import { storeToRefs } from 'pinia'
 import { onMounted } from 'vue'
 
-const categoryStore = useCategoryStore()
+const categoryStoreList = useCategoryListStore()
 
-const {categoryList} =storeToRefs(categoryStore)
+const {categoryList} =storeToRefs(categoryStoreList)
 
-const {getCategory}=categoryStore
+const {getCategoryList}=categoryStoreList
 
-onMounted(() => {
-  getCategory()
+
+onMounted(()=>{
+  getCategoryList()
 })
+
+
 
 </script>
 
@@ -23,7 +26,7 @@ onMounted(() => {
       </h1>
       <ul class="app-header-nav" v-for="item in categoryList" :key="item.id">
         <li>
-          <RouterLink to="/">{{ item.name }}</RouterLink>
+          <RouterLink active-class="active"  :to="`/category/${item.id}`">{{ item.name }}</RouterLink>
         </li>
       </ul>
       <div class="search">
