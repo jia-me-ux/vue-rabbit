@@ -9,7 +9,6 @@ const getGoodProduct=async()=>{
   const res=await getGoodsAPI()
   if (res.result){
     goodsProduct.value=res.result
-    console.log("goodsProduct",goodsProduct)
   }
 }
 

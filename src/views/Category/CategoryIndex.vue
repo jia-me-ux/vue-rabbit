@@ -54,7 +54,7 @@ watch(()=>route.params.id,(newID)=>{
         <h3>全部分类</h3>
         <ul>
           <li v-for="i in categoryData.children" :key="i.id">
-            <RouterLink to="/">
+            <RouterLink :to="`/category/sub/${i.id}`">
               <img :src="i.picture" />
               <p>{{ i.name }}</p>
             </RouterLink>
@@ -69,7 +69,6 @@ watch(()=>route.params.id,(newID)=>{
           <GoodsItem v-for="good in item.goods" :good="good" :key="good.id" />
         </div>
       </div>
-
     </div>
   </div>
 
