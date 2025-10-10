@@ -4,6 +4,7 @@ import { onMounted, ref } from 'vue'
 import { getDetail } from '@/apis/detail.js'
 import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import DetailHot from '@/views/detail/components/DetailHot.vue'
 
 const route=useRoute()
 const goods=ref({})
@@ -19,6 +20,10 @@ onMounted(()=>{
   getGoods()
 })
 
+
+const skuChange=(sku)=>{
+  console.log(sku)
+}
 </script>
 
 <template>
@@ -40,7 +45,7 @@ onMounted(()=>{
           <div class="goods-info">
             <div class="media">
               <!-- 图片预览区 -->
-
+              <XtxImageView />
               <!-- 统计数量 -->
               <ul class="goods-sales">
                 <li>
@@ -89,7 +94,7 @@ onMounted(()=>{
                 </dl>
               </div>
               <!-- sku组件 -->
-
+             <XtxSku :goods="goods" @change="skuChange" />
               <!-- 数据组件 -->
 
               <!-- 按钮组件 -->
@@ -123,7 +128,10 @@ onMounted(()=>{
             </div>
             <!-- 24热榜+专题推荐 -->
             <div class="goods-aside">
-
+             <!--24小时热榜-->
+             <DetailHot :type="1" />
+             <!--周热榜-->
+              <DetailHot :type="2" />
             </div>
           </div>
         </div>
