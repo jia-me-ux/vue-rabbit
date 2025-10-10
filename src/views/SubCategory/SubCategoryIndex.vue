@@ -1,10 +1,11 @@
 <script setup>
 
 
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useRoute } from 'vue-router'
-import {getCategoryFilterAPI} from '@/apis/category.js'
+import { getCategoryFilterAPI, getSubCategoryAPI } from '@/apis/category.js'
+import GoodsItem from '@/views/Home/components/GoodsItem.vue'
 
 const route=useRoute()
 const filterData=ref([])
@@ -17,9 +18,49 @@ const getFilterData=async ()=>{
     ElMessage.error('获取分类列表失败')
   }
 }
-getFilterData()
+onMounted(()=>{
+  getFilterData()
+})
 
+//获取商品数据
+const goodList=ref([])
+const reqData=ref({
+  categoryId:route.params.id,
+  page:1,
+  pageSize:20,
+  sortField: 'publishTime'
+})
 
+const getGoodList=async ()=>{
+  const res=await getSubCategoryAPI(reqData.value)
+  if (res.result){
+    goodList.value=res.result.items
+  }else{
+    ElMessage.error('获取goodList失败')
+  }
+}
+onMounted(()=>{
+  getGoodList()
+})
+
+const tabChange=()=>{
+  console.log(reqData.value.sortField)
+  reqData.value.page = 1
+  getGoodList()
+}
+
+// 触底加载事件
+const disabled=ref(false)
+const load=async ()=>{
+  console.log('触底加载')
+  reqData.value.page++
+  const res=await getSubCategoryAPI(reqData.value)
+  goodList.value=[...goodList.value,...res.result.items]
+  console.log("res长度",res.result.items.length)
+  if (res.result.items.length===0){
+    disabled.value=true
+  }
+}
 </script>
 
 <template>
@@ -34,13 +75,14 @@ getFilterData()
       </el-breadcrumb>
     </div>
     <div class="sub-container">
-      <el-tabs>
+      <el-tabs v-model="reqData.sortField"  @tab-change="tabChange">
         <el-tab-pane label="最新商品" name="publishTime"></el-tab-pane>
         <el-tab-pane label="最高人气" name="orderNum"></el-tab-pane>
         <el-tab-pane label="评论最多" name="evaluateNum"></el-tab-pane>
       </el-tabs>
-      <div class="body">
+      <div class="body" v-infinite-scroll="load" :infinite-scroll-disabled="disabled">
         <!-- 商品列表-->
+        <GoodsItem  v-for="good in goodList" :good="good" :key="good.id" />
       </div>
     </div>
   </div>
