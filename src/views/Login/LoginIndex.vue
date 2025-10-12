@@ -2,20 +2,42 @@
 
 
 import { ref } from 'vue'
+import { useUserStore } from '@/stores/login.js'
 
-const userInfo=ref({
-  account:'',
-  password:''
+const form=ref({
+  account:'xiaotuxian001',
+  password:'123456',
+  agree:true
 })
-
+// 输入规则
 const  rules={
   account:[
     { required:true,message:'用户名不得为空',trigger:'blur'}
   ],
   password:[
     { required:true,message:'密码不得为空',trigger:'blur'},
-    {min:8,max:14,message: '密码需8-14个字符之间',trigger:'blur'}
+    {min:6,max:14,message: '密码需6-14个字符之间',trigger:'blur'}
+  ],
+  agree:[
+    {validator:(rule,value,callback)=>{
+        if (value){
+          callback()
+        }else{
+          callback(new Error('请确认协议'))
+        }
+}}
   ]
+}
+
+const userStore=useUserStore()
+const formRef=ref(null)
+const onLogin=()=>{
+  const {account,password}=form.value
+  formRef.value.validate(async (valid)=>{
+    if (valid){
+    await userStore.getUserInfo({account,password})
+    }
+  })
 }
 </script>
 
@@ -42,19 +64,19 @@ const  rules={
         <div class="account-box">
           <div class="form" >
             <el-form label-position="right" label-width="60px"
-                     status-icon :model="userInfo" :rules="rules">
+                     status-icon :model="form" :rules="rules" ref="formRef">
               <el-form-item prop="account"  label="账户">
-                <el-input v-model="userInfo.account"/>
+                <el-input v-model="form.account"/>
               </el-form-item>
               <el-form-item prop="password" label="密码">
-                <el-input v-model="userInfo.password" />
+                <el-input v-model="form.password" />
               </el-form-item>
-              <el-form-item label-width="22px">
-                <el-checkbox  size="large">
+              <el-form-item prop="agree" label-width="22px">
+                <el-checkbox v-model="form.agree" size="large">
                   我已同意隐私条款和服务条款
                 </el-checkbox>
               </el-form-item>
-              <el-button size="large" class="subBtn">点击登录</el-button>
+              <el-button size="large" class="subBtn" @click="onLogin">点击登录</el-button>
             </el-form>
           </div>
         </div>
