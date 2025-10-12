@@ -1,6 +1,13 @@
 <script setup>
 import { useUserStore } from '@/stores/login.js'
+import router from '@/router/index.js'
+
 const userStore=useUserStore()
+const {clearUserInfo}=userStore
+const confirm=()=>{
+  clearUserInfo()
+  router.push('/login')
+}
 </script>
 
 <template>
@@ -12,9 +19,9 @@ const userStore=useUserStore()
             <a href="javascript:"><i class="iconfont icon-user"></i>{{userStore.userInfo.account}}</a>
           </li>
           <li>
-            <el-popconfirm title="确认退出吗?" confirm-button-text="确认" cancel-button-text="取消">
+            <el-popconfirm @confirm="confirm" title="确认退出吗?" confirm-button-text="确认" cancel-button-text="取消">
               <template #reference>
-                <a href="javascript:">退出登录</a>
+                <a href="javascript:" >退出登录</a>
               </template>
             </el-popconfirm>
           </li>

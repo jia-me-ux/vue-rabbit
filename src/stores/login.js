@@ -18,9 +18,14 @@ export const useUserStore=defineStore('user',()=>{
     }
   }
 
+  const clearUserInfo=()=>{
+    userInfo.value={}
+  }
+
   return{
     userInfo,
-    getUserInfo
+    getUserInfo,
+    clearUserInfo
   }
 },
   {
