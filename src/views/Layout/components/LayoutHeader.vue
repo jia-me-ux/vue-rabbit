@@ -2,6 +2,7 @@
 import { useCategoryListStore } from '@/stores/useCategoryListStore.js'
 import { storeToRefs } from 'pinia'
 import { onMounted } from 'vue'
+import HeaderCart from '@/views/Layout/components/HeaderCart.vue'
 
 const categoryStoreList = useCategoryListStore()
 
@@ -34,6 +35,7 @@ onMounted(()=>{
         <input type="text" placeholder="搜一搜" />
       </div>
       <!-- 头部购物车 -->
+      <HeaderCart />
     </div>
   </header>
 </template>
