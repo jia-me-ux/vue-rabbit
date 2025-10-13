@@ -3,7 +3,7 @@ import { useCartStore } from '@/stores/cartStore.js'
 import { storeToRefs } from 'pinia'
 
 const cartStore=useCartStore()
-const {cartList,isAll} =storeToRefs(cartStore)
+const {cartList,isAll,totalCount,selectedCount,selectedPrice} =storeToRefs(cartStore)
 
 const singleCheck=(i,selected)=>{
   cartStore.singleCheck(i.skuId,selected)
@@ -51,7 +51,7 @@ const allCheck=(selected)=>{
               <p>&yen;{{ i.price }}</p>
             </td>
             <td class="tc">
-              <el-input-number v-model="i.count" />
+              <el-input-number v-model="i.count" min="1" />
             </td>
             <td class="tc">
               <p class="f16 red">&yen;{{ (i.price * i.count).toFixed(2) }}</p>
@@ -82,8 +82,8 @@ const allCheck=(selected)=>{
       <!-- 操作栏 -->
       <div class="action">
         <div class="batch">
-          共 10 件商品，已选择 2 件，商品合计：
-          <span class="red">¥ 200.00 </span>
+          共 {{totalCount}} 件商品，已选择 {{selectedCount}} 件，商品合计：
+          <span class="red">¥ {{selectedPrice}}.00 </span>
         </div>
         <div class="total">
           <el-button size="large" type="primary" >下单结算</el-button>

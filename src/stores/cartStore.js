@@ -39,6 +39,15 @@ export const useCartStore=defineStore('cart',()=>{
   const isAll=computed(()=>{
     return cartList.value.every(item=>item.selected===true)
   })
+  // 选择的商品的总数量
+  const selectedCount=computed(()=>{
+    return cartList.value.filter(item=>item.selected).reduce((a,c)=>a+c.count,0)
+  })
+   //选择的商品的总价格
+  const selectedPrice=computed(()=>{
+    return cartList.value.filter(item=>item.selected).reduce((a,c)=>a+c.count*c.price,0)
+  })
+
 
 
   return{
@@ -46,6 +55,8 @@ export const useCartStore=defineStore('cart',()=>{
     totalCount,
     totalPrice,
     isAll,
+    selectedCount,
+    selectedPrice,
     delCart,
     addCart,
     singleCheck,
