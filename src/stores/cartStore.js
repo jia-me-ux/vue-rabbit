@@ -17,19 +17,39 @@ export const useCartStore=defineStore('cart',()=>{
     const index = cartList.value.findIndex(item => item.skuId === skuId);
      cartList.value.splice(index,1)
   }
-
+  // 商品总数量
   const totalCount=computed(()=>{
     return cartList.value.reduce((a,c)=>a+c.count,0)
   })
+  // 商品总价
   const totalPrice=computed(()=>{
     return cartList.value.reduce((a,c)=>a+c.count*c.price,0)
   })
+
+  //商品选中
+  const singleCheck=(id,selected)=>{
+    const item=cartList.value.find(item=>item.skuId===id)
+    item.selected=selected
+  }
+  // 总体确认按钮
+  const allCheck=(selected)=>{
+      return cartList.value.forEach(item=>item.selected=selected)
+  }
+
+  const isAll=computed(()=>{
+    return cartList.value.every(item=>item.selected===true)
+  })
+
+
   return{
     cartList,
     totalCount,
     totalPrice,
+    isAll,
     delCart,
-    addCart
+    addCart,
+    singleCheck,
+    allCheck
   }
 },{
   persist:true
