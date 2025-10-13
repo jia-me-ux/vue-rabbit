@@ -1,16 +1,30 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
+import { useUserStore } from '@/stores/login.js'
+import { findNewCartListAPI, insertCartAPI } from '@/apis/cart.js'
 
 
 export const useCartStore=defineStore('cart',()=>{
   const cartList=ref([])
-  const addCart=(goods)=>{
-    const item=cartList.value.find(item=>item.skuId===goods.skuId)
-    if (item){
-      item.count++
-    }else{
-      cartList.value.push(goods)
+  const userStore=useUserStore()
+  const isLogin=computed(()=>{
+    return !!userStore.userInfo.token
+  })
+  const addCart=async (goods)=>{
+    const {skuId,count}=goods
+    if (isLogin.value){
+    await insertCartAPI({skuId,count})
+      const res=await findNewCartListAPI()
+      cartList.value=res.result
+    }else {
+      const item=cartList.value.find(item=>item.skuId===goods.skuId)
+      if (item){
+        item.count++
+      }else{
+        cartList.value.push(goods)
+      }
     }
+
   }
   // 删除购物车商品
   const delCart=(skuId)=>{
