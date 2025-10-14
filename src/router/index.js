@@ -6,6 +6,7 @@ import Category from '@/views/Category/CategoryIndex.vue'
 import SubCategoryIndex from '@/views/SubCategory/SubCategoryIndex.vue'
 import DetailIndex from '@/views/detail/DetailIndex.vue'
 import CartList from '@/views/CartList/CartList.vue'
+import CheckOut from '@/views/CheckOut/CheckOut.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -23,12 +24,20 @@ const router = createRouter({
         component:Category
         },
         {
+          path:'detail/:id',
+          component:DetailIndex
+        },
+        {
           path:'category/sub/:id',
           component:SubCategoryIndex
         },
         {
           path:'cartlist',
           component:CartList
+        },
+        {
+          path:'checkout',
+          component:CheckOut
         }
       ]
     },
@@ -36,10 +45,6 @@ const router = createRouter({
       path: '/login',
       component:Login,
     },
-    {
-      path:'/detail/:id',
-      component:DetailIndex
-    }
   ],
   // 路由滚动行为定制
   scrollBehavior(){
