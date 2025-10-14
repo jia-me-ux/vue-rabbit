@@ -13,9 +13,8 @@ export const useCartStore=defineStore('cart',()=>{
   const addCart=async (goods)=>{
     const {skuId,count}=goods
     if (isLogin.value){
-    await insertCartAPI({skuId,count})
-      const res=await findNewCartListAPI()
-      cartList.value=res.result
+      await insertCartAPI({skuId,count})
+      updataNewList()
     }else {
       const item=cartList.value.find(item=>item.skuId===goods.skuId)
       if (item){
@@ -30,13 +29,17 @@ export const useCartStore=defineStore('cart',()=>{
   const delCart=async (skuId)=>{
     if (isLogin.value){
       await delCartAPI([skuId])
-      const res=await findNewCartListAPI()
-      cartList.value=res.result
+      updataNewList()
     }else{
       const index = cartList.value.findIndex(item => item.skuId === skuId);
       cartList.value.splice(index,1)
     }
+  }
 
+  //获取最新接口购物车列表
+  const updataNewList=async ()=>{
+    const res=await findNewCartListAPI()
+    cartList.value=res.result
   }
   // 商品总数量
   const totalCount=computed(()=>{
@@ -47,6 +50,11 @@ export const useCartStore=defineStore('cart',()=>{
     return cartList.value.reduce((a,c)=>a+c.count*c.price,0)
   })
 
+  // 退出登陆时清空购物车
+  const clearCart=()=>{
+    cartList.value=[]
+  }
+
   //商品选中
   const singleCheck=(id,selected)=>{
     const item=cartList.value.find(item=>item.skuId===id)
@@ -54,7 +62,7 @@ export const useCartStore=defineStore('cart',()=>{
   }
   // 总体确认按钮
   const allCheck=(selected)=>{
-      return cartList.value.forEach(item=>item.selected=selected)
+    return cartList.value.forEach(item=>item.selected=selected)
   }
 
   const isAll=computed(()=>{
@@ -64,7 +72,7 @@ export const useCartStore=defineStore('cart',()=>{
   const selectedCount=computed(()=>{
     return cartList.value.filter(item=>item.selected).reduce((a,c)=>a+c.count,0)
   })
-   //选择的商品的总价格
+  //选择的商品的总价格
   const selectedPrice=computed(()=>{
     return cartList.value.filter(item=>item.selected).reduce((a,c)=>a+c.count*c.price,0)
   })
@@ -81,7 +89,9 @@ export const useCartStore=defineStore('cart',()=>{
     delCart,
     addCart,
     singleCheck,
-    allCheck
+    allCheck,
+    clearCart,
+    updataNewList
   }
 },{
   persist:true

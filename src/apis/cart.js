@@ -17,6 +17,8 @@ export const findNewCartListAPI=()=>{
     method:'GET'
   })
 }
+
+// 清除接口购物车商品
 export const delCartAPI=(ids)=>{
   return http.request({
     url:'/member/cart',
@@ -24,5 +26,14 @@ export const delCartAPI=(ids)=>{
     data:{
       ids
     }
+  })
+}
+
+// 合并本地和接口购物车
+export const mergeCartAPI=(data)=>{
+  return http.request({
+    url:'/member/cart/merge',
+    method:'POST',
+    data
   })
 }
