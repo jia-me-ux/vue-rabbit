@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { useUserStore } from '@/stores/login.js'
-import { findNewCartListAPI, insertCartAPI } from '@/apis/cart.js'
+import { delCartAPI, findNewCartListAPI, insertCartAPI } from '@/apis/cart.js'
 
 
 export const useCartStore=defineStore('cart',()=>{
@@ -27,9 +27,16 @@ export const useCartStore=defineStore('cart',()=>{
 
   }
   // 删除购物车商品
-  const delCart=(skuId)=>{
-    const index = cartList.value.findIndex(item => item.skuId === skuId);
-     cartList.value.splice(index,1)
+  const delCart=async (skuId)=>{
+    if (isLogin.value){
+      await delCartAPI([skuId])
+      const res=await findNewCartListAPI()
+      cartList.value=res.result
+    }else{
+      const index = cartList.value.findIndex(item => item.skuId === skuId);
+      cartList.value.splice(index,1)
+    }
+
   }
   // 商品总数量
   const totalCount=computed(()=>{
