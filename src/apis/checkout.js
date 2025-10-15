@@ -7,3 +7,12 @@ export const getCheckInfoAPI=()=>{
     method:'GET',
   })
 }
+
+// 提交订单(准备开始支付)
+export const createOrderAPI=(data)=>{
+  return http.request({
+    url:'/member/order',
+    method:'POST',
+    data
+  })
+}

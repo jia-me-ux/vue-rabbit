@@ -7,6 +7,7 @@ import SubCategoryIndex from '@/views/SubCategory/SubCategoryIndex.vue'
 import DetailIndex from '@/views/detail/DetailIndex.vue'
 import CartList from '@/views/CartList/CartList.vue'
 import CheckOut from '@/views/CheckOut/CheckOut.vue'
+import PayIndex from '@/views/Pay/PayIndex.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -38,6 +39,10 @@ const router = createRouter({
         {
           path:'checkout',
           component:CheckOut
+        },
+        {
+          path:'pay',
+          component:PayIndex
         }
       ]
     },
