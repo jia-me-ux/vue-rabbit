@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import { loginAPI } from '@/apis/login.js'
+import { loginAPI } from '@/apis/user.js'
 import { ElMessage } from 'element-plus'
 import router from '@/router/index.js'
 import { useCartStore } from '@/stores/cartStore.js'
