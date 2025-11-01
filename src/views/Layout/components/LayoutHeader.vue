@@ -14,13 +14,15 @@ const {getCategoryList}=categoryStoreList
 onMounted(()=>{
   getCategoryList()
 })
-
+// 吸顶
+import {useScroll} from '@vueuse/core'
+const {y}=useScroll(window)
 
 
 </script>
 
 <template>
-  <header class="app-header">
+  <header class="app-header" :class="{show:y>78}">
     <div class="container">
       <h1 class="logo">
         <RouterLink to="/">小兔鲜</RouterLink>
@@ -43,6 +45,18 @@ onMounted(()=>{
 <style scoped lang="scss">
 .app-header {
   background: #fff;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  transform: translateY(-100%);
+  z-index:999;
+  border-bottom: 1px solid #e4e4e4;
+
+  &.show{
+    transition: all 0.3s linear;
+    transform: none;
+  }
 
   .container {
     display: flex;
